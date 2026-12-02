@@ -1,0 +1,128 @@
+
+######################################################################
+ QUANTUM SUPPORT VECTOR MACHINE (QSVM) HYBRID PIPELINE
+ Execution Mode: FULL | Target Samples: ALL (569)
+######################################################################
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+[*] Using complete dataset of 569 samples.
+
+[*] Stratified Train/Test Split (test fraction 0.25):
+    - Training samples: 426 (159 Malignant / 267 Benign)
+    - Testing samples:  143 (53 Malignant / 90 Benign)
+
+[*] Principal Component Analysis (PCA) Reduction to 4 Dimensions:
+    - PC1 Explained Variance: 43.90%
+    - PC2 Explained Variance: 19.52%
+    - PC3 Explained Variance: 9.41%
+    - PC4 Explained Variance: 6.79%
+    - Cumulative Explained Variance: 79.61%
+
+[*] Quantum Feature Angle Normalization:
+    - Training range: [2.6416, 3.6416] radians
+    - Train Min/Max: [2.6416, 3.6416]
+    - Test Min/Max:  [2.6331, 3.8297]
+
+======================================================================
+ STEP 2: QUANTUM FEATURE MAP & CIRCUIT CONSTRUCTION
+======================================================================
+[*] Instantiated ZZFeatureMap:
+    - Feature dimension / Qubits: 4
+    - Layer repetitions (reps): 2
+    - Entanglement topology: 'full'
+    - Decomposed gate count: {'cx': 24, 'p': 20, 'h': 8}
+    - Circuit depth: 31
+    - Number of circuit parameters: 4
+
+[*] Generating Quantum Circuit Diagram...
+    [+] Saved circuit diagram to: C:\Users\khush\Documents\ChatGPT\QSVM\research\verification\full\tmp6drsk_r_\plots\quantum_feature_map_circuit.png
+
+======================================================================
+ STEP 3: QUANTUM FIDELITY KERNEL SETUP
+======================================================================
+[*] ExactFidelityKernel initialized:
+    - Evaluation: exact statevector overlap (no shots)
+    - Underlying fidelity metric: Transition probability to ground state |0...0>
+
+[*] Evaluating Training Kernel Matrix K_train (426x426)...
+    [+] Completed K_train in 0.87 seconds.
+    - Symmetry check (max |K - K^T|): 8.88e-16
+    - Diagonal range [min, max]: [1.0000, 1.0000]
+
+[*] Evaluating Testing Kernel Matrix K_test (143x426)...
+    [+] Completed K_test in 0.31 seconds.
+    - K_test value range: [0.1301, 0.9998]
+[*] Generating Quantum Kernel Heatmap...
+    [+] Saved kernel heatmap to: C:\Users\khush\Documents\ChatGPT\QSVM\research\verification\full\tmp6drsk_r_\plots\quantum_kernel_heatmap.png
+
+======================================================================
+ STEP 4: QUANTUM SUPPORT VECTOR MACHINE (QSVM) TRAINING & EVALUATION
+======================================================================
+[*] Training QSVM with precomputed Quantum Kernel (C=1.0)...
+[+] QSVM Training Completed.
+    - Number of Support Vectors: 123 / 426
+    - Train Accuracy: 96.01%
+    - Test Accuracy:  93.71%
+
+[*] QSVM Classification Report:
+              precision    recall  f1-score   support
+
+   malignant       0.98      0.85      0.91        53
+      benign       0.92      0.99      0.95        90
+
+    accuracy                           0.94       143
+   macro avg       0.95      0.92      0.93       143
+weighted avg       0.94      0.94      0.94       143
+
+[*] QSVM Confusion Matrix:
+[[45  8]
+ [ 1 89]]
+
+======================================================================
+ STEP 5: CLASSICAL BASELINE (RBF-KERNEL SVM) BENCHMARK
+======================================================================
+[*] Training Classical RBF-SVM on PCA features (C=1.0, kernel='rbf')...
+[+] Classical RBF-SVM Training Completed.
+    - Number of Support Vectors: 84 / 426
+    - Train Accuracy: 96.71%
+    - Test Accuracy:  95.80%
+
+[*] Classical RBF-SVM Classification Report:
+              precision    recall  f1-score   support
+
+   malignant       0.98      0.91      0.94        53
+      benign       0.95      0.99      0.97        90
+
+    accuracy                           0.96       143
+   macro avg       0.96      0.95      0.95       143
+weighted avg       0.96      0.96      0.96       143
+
+[*] Classical RBF-SVM Confusion Matrix:
+[[48  5]
+ [ 1 89]]
+
+======================================================================
+ PERFORMANCE BENCHMARK: QUANTUM SVM vs. CLASSICAL RBF SVM
+======================================================================
+Metric                    | Quantum SVM (ZZ-Kernel)   | Classical SVM (RBF)      
+---------------------------------------------------------------------------------
+Test Accuracy             | 93.71%                    | 95.80%                   
+Train Accuracy            | 96.01%                    | 96.71%                   
+Support Vectors Count     | 123                       | 84                       
+---------------------------------------------------------------------------------
+[Summary Conclusion] Classical RBF-SVM led by 2.10 percentage points on this split.
+======================================================================
+[*] Generating Confusion Matrices...
+    [+] Saved confusion matrices to: C:\Users\khush\Documents\ChatGPT\QSVM\research\verification\full\tmp6drsk_r_\plots\confusion_matrices_comparison.png
+[*] Generating Accuracy Benchmark Bar Chart...
+    [+] Saved accuracy benchmark to: C:\Users\khush\Documents\ChatGPT\QSVM\research\verification\full\tmp6drsk_r_\plots\accuracy_benchmark.png
+
+[+] Saved complete experiment metrics to: C:\Users\khush\Documents\ChatGPT\QSVM\research\verification\full\tmp6drsk_r_\metrics_summary.json
+[+] All output visualization plots saved to: C:\Users\khush\Documents\ChatGPT\QSVM\research\verification\full\tmp6drsk_r_\plots
+[+] Results saved in C:\Users\khush\Documents\ChatGPT\QSVM\research\verification\full

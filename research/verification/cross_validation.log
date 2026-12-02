@@ -1,0 +1,19 @@
+
+======================================================================
+ STEP 2: QUANTUM FEATURE MAP & CIRCUIT CONSTRUCTION
+======================================================================
+[*] Instantiated ZZFeatureMap:
+    - Feature dimension / Qubits: 4
+    - Layer repetitions (reps): 2
+    - Entanglement topology: 'full'
+    - Decomposed gate count: {'cx': 24, 'p': 20, 'h': 8}
+    - Circuit depth: 31
+    - Number of circuit parameters: 4
+
+======================================================================
+ STEP 3: QUANTUM FIDELITY KERNEL SETUP
+======================================================================
+[*] ExactFidelityKernel initialized:
+    - Evaluation: exact statevector overlap (no shots)
+    - Underlying fidelity metric: Transition probability to ground state |0...0>
+100 {'wide': {'correct': 269, 'matrix': [[30, 145], [55, 239]]}, 'revised': {'correct': 446, 'matrix': [[160, 15], [8, 286]]}, 'rbf4': {'correct': 454, 'matrix': [[168, 7], [8, 286]]}, 'rbf30': {'correct': 457, 'matrix': [[169, 6], [6, 288]]}, 'linear30': {'correct': 456, 'matrix': [[168, 7], [6, 288]]}}

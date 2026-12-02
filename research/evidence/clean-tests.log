@@ -1,0 +1,376 @@
+test_angle_normalization_range (test_pipeline.TestQSVMPipeline.test_angle_normalization_range)
+Verify features are strictly mapped to the interval [-pi, pi]. ... ok
+test_classical_and_quantum_svm_fit (test_pipeline.TestQSVMPipeline.test_classical_and_quantum_svm_fit)
+Verify that both QSVM and Classical SVM complete fit and predict calls. ... ok
+test_cli_publication_and_failure (test_pipeline.TestQSVMPipeline.test_cli_publication_and_failure) ... ok
+test_dataset_dimensions (test_pipeline.TestQSVMPipeline.test_dataset_dimensions)
+Ensure feature dimensionality matches 4-qubit target. ... ok
+test_feature_map_structure (test_pipeline.TestQSVMPipeline.test_feature_map_structure)
+Verify quantum circuit qubits, parameters, and decomposition. ... ok
+test_invalid_features (test_pipeline.TestQSVMPipeline.test_invalid_features) ... ok
+test_kernel_against_compute_uncompute (test_pipeline.TestQSVMPipeline.test_kernel_against_compute_uncompute) ... ok
+test_publish_rollback_on_io_failure (test_pipeline.TestQSVMPipeline.test_publish_rollback_on_io_failure) ... ok
+test_quantum_kernel_properties (test_pipeline.TestQSVMPipeline.test_quantum_kernel_properties)
+Check mathematical properties of the Quantum Gram matrix. ... ok
+test_replay_rejects_negative_row_alias (test_pipeline.TestQSVMPipeline.test_replay_rejects_negative_row_alias) ... ok
+test_sample_boundaries (test_pipeline.TestQSVMPipeline.test_sample_boundaries) ... ok
+test_single_class_test_set (test_pipeline.TestQSVMPipeline.test_single_class_test_set) ... ok
+test_split_and_fitted_transforms (test_pipeline.TestQSVMPipeline.test_split_and_fitted_transforms) ... ok
+test_state_preparation_reuse (test_pipeline.TestQSVMPipeline.test_state_preparation_reuse) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.014s
+
+OK
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+[*] Subsampling applied for rapid quantum simulation:
+    - Selected 20 stratified samples (7 Malignant / 13 Benign)
+
+[*] Stratified Train/Test Split (test fraction 0.25):
+    - Training samples: 15 (5 Malignant / 10 Benign)
+    - Testing samples:  5 (2 Malignant / 3 Benign)
+
+[*] Principal Component Analysis (PCA) Reduction to 4 Dimensions:
+    - PC1 Explained Variance: 49.53%
+    - PC2 Explained Variance: 23.19%
+    - PC3 Explained Variance: 12.41%
+    - PC4 Explained Variance: 5.15%
+    - Cumulative Explained Variance: 90.27%
+
+[*] Quantum Feature Angle Normalization:
+    - Training range: [-3.1416, 3.1416] radians
+    - Train Min/Max: [-3.1416, 3.1416]
+    - Test Min/Max:  [-4.1461, 2.9401]
+
+======================================================================
+ STEP 2: QUANTUM FEATURE MAP & CIRCUIT CONSTRUCTION
+======================================================================
+[*] Instantiated ZZFeatureMap:
+    - Feature dimension / Qubits: 4
+    - Layer repetitions (reps): 2
+    - Entanglement topology: 'full'
+    - Decomposed gate count: {'cx': 24, 'p': 20, 'h': 8}
+    - Circuit depth: 31
+    - Number of circuit parameters: 4
+
+======================================================================
+ STEP 3: QUANTUM FIDELITY KERNEL SETUP
+======================================================================
+[*] ExactFidelityKernel initialized:
+    - Evaluation: exact statevector overlap (no shots)
+    - Underlying fidelity metric: Transition probability to ground state |0...0>
+
+[*] Evaluating Training Kernel Matrix K_train (10x10)...
+    [+] Completed K_train in 0.03 seconds.
+    - Symmetry check (max |K - K^T|): 6.94e-17
+    - Diagonal range [min, max]: [1.0000, 1.0000]
+
+[*] Evaluating Testing Kernel Matrix K_test (5x10)...
+    [+] Completed K_test in 0.01 seconds.
+    - K_test value range: [0.0004, 0.1879]
+
+######################################################################
+ QUANTUM SUPPORT VECTOR MACHINE (QSVM) HYBRID PIPELINE
+ Execution Mode: DEMO | Target Samples: 7
+######################################################################
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+[*] Subsampling applied for rapid quantum simulation:
+    - Selected 7 stratified samples (3 Malignant / 4 Benign)
+
+[*] Stratified Train/Test Split (test fraction 0.25):
+    - Training samples: 5 (2 Malignant / 3 Benign)
+    - Testing samples:  2 (1 Malignant / 1 Benign)
+
+[*] Principal Component Analysis (PCA) Reduction to 4 Dimensions:
+    - PC1 Explained Variance: 56.63%
+    - PC2 Explained Variance: 28.29%
+    - PC3 Explained Variance: 11.15%
+    - PC4 Explained Variance: 3.92%
+    - Cumulative Explained Variance: 100.00%
+
+[*] Quantum Feature Angle Normalization:
+    - Training range: [2.6416, 3.6416] radians
+    - Train Min/Max: [2.6416, 3.6416]
+    - Test Min/Max:  [2.4582, 3.8549]
+
+======================================================================
+ STEP 2: QUANTUM FEATURE MAP & CIRCUIT CONSTRUCTION
+======================================================================
+[*] Instantiated ZZFeatureMap:
+    - Feature dimension / Qubits: 4
+    - Layer repetitions (reps): 2
+    - Entanglement topology: 'full'
+    - Decomposed gate count: {'cx': 24, 'p': 20, 'h': 8}
+    - Circuit depth: 31
+    - Number of circuit parameters: 4
+
+[*] Generating Quantum Circuit Diagram...
+    [+] Saved circuit diagram to: C:\Users\khush\AppData\Local\Temp\tmpouxw108t\tmp2eqhh4_q\plots\quantum_feature_map_circuit.png
+
+======================================================================
+ STEP 3: QUANTUM FIDELITY KERNEL SETUP
+======================================================================
+[*] ExactFidelityKernel initialized:
+    - Evaluation: exact statevector overlap (no shots)
+    - Underlying fidelity metric: Transition probability to ground state |0...0>
+
+[*] Evaluating Training Kernel Matrix K_train (5x5)...
+    [+] Completed K_train in 0.01 seconds.
+    - Symmetry check (max |K - K^T|): 1.11e-16
+    - Diagonal range [min, max]: [1.0000, 1.0000]
+
+[*] Evaluating Testing Kernel Matrix K_test (2x5)...
+    [+] Completed K_test in 0.00 seconds.
+    - K_test value range: [0.1120, 0.5417]
+[*] Generating Quantum Kernel Heatmap...
+    [+] Saved kernel heatmap to: C:\Users\khush\AppData\Local\Temp\tmpouxw108t\tmp2eqhh4_q\plots\quantum_kernel_heatmap.png
+
+======================================================================
+ STEP 4: QUANTUM SUPPORT VECTOR MACHINE (QSVM) TRAINING & EVALUATION
+======================================================================
+[*] Training QSVM with precomputed Quantum Kernel (C=1.0)...
+[+] QSVM Training Completed.
+    - Number of Support Vectors: 5 / 5
+    - Train Accuracy: 80.00%
+    - Test Accuracy:  50.00%
+
+[*] QSVM Classification Report:
+              precision    recall  f1-score   support
+
+   malignant        nan      0.00      0.00         1
+      benign       0.50      1.00      0.67         1
+
+    accuracy                           0.50         2
+   macro avg       0.50      0.50      0.33         2
+weighted avg       0.50      0.50      0.33         2
+
+[*] QSVM Confusion Matrix:
+[[0 1]
+ [0 1]]
+
+======================================================================
+ STEP 5: CLASSICAL BASELINE (RBF-KERNEL SVM) BENCHMARK
+======================================================================
+[*] Training Classical RBF-SVM on PCA features (C=1.0, kernel='rbf')...
+[+] Classical RBF-SVM Training Completed.
+    - Number of Support Vectors: 5 / 5
+    - Train Accuracy: 100.00%
+    - Test Accuracy:  50.00%
+
+[*] Classical RBF-SVM Classification Report:
+              precision    recall  f1-score   support
+
+   malignant        nan      0.00      0.00         1
+      benign       0.50      1.00      0.67         1
+
+    accuracy                           0.50         2
+   macro avg       0.50      0.50      0.33         2
+weighted avg       0.50      0.50      0.33         2
+
+[*] Classical RBF-SVM Confusion Matrix:
+[[0 1]
+ [0 1]]
+
+======================================================================
+ PERFORMANCE BENCHMARK: QUANTUM SVM vs. CLASSICAL RBF SVM
+======================================================================
+Metric                    | Quantum SVM (ZZ-Kernel)   | Classical SVM (RBF)      
+---------------------------------------------------------------------------------
+Test Accuracy             | 50.00%                    | 50.00%                   
+Train Accuracy            | 80.00%                    | 100.00%                  
+Support Vectors Count     | 5                         | 5                        
+---------------------------------------------------------------------------------
+[Summary Conclusion] Both Quantum and Classical SVM achieved identical test accuracy.
+======================================================================
+[*] Generating Confusion Matrices...
+    [+] Saved confusion matrices to: C:\Users\khush\AppData\Local\Temp\tmpouxw108t\tmp2eqhh4_q\plots\confusion_matrices_comparison.png
+[*] Generating Accuracy Benchmark Bar Chart...
+    [+] Saved accuracy benchmark to: C:\Users\khush\AppData\Local\Temp\tmpouxw108t\tmp2eqhh4_q\plots\accuracy_benchmark.png
+
+[+] Saved complete experiment metrics to: C:\Users\khush\AppData\Local\Temp\tmpouxw108t\tmp2eqhh4_q\metrics_summary.json
+[+] All output visualization plots saved to: C:\Users\khush\AppData\Local\Temp\tmpouxw108t\tmp2eqhh4_q\plots
+[+] Results saved in C:\Users\khush\AppData\Local\Temp\tmpouxw108t
+
+######################################################################
+ QUANTUM SUPPORT VECTOR MACHINE (QSVM) HYBRID PIPELINE
+ Execution Mode: DEMO | Target Samples: ALL (569)
+######################################################################
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+[*] Subsampling applied for rapid quantum simulation:
+    - Selected 7 stratified samples (3 Malignant / 4 Benign)
+
+[*] Stratified Train/Test Split (test fraction 0.25):
+    - Training samples: 5 (2 Malignant / 3 Benign)
+    - Testing samples:  2 (1 Malignant / 1 Benign)
+
+[*] Principal Component Analysis (PCA) Reduction to 4 Dimensions:
+    - PC1 Explained Variance: 56.63%
+    - PC2 Explained Variance: 28.29%
+    - PC3 Explained Variance: 11.15%
+    - PC4 Explained Variance: 3.92%
+    - Cumulative Explained Variance: 100.00%
+
+[*] Quantum Feature Angle Normalization:
+    - Training range: [-3.1416, 3.1416] radians
+    - Train Min/Max: [-3.1416, 3.1416]
+    - Test Min/Max:  [-4.2941, 4.4820]
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+[*] Subsampling applied for rapid quantum simulation:
+    - Selected 568 stratified samples (212 Malignant / 356 Benign)
+
+[*] Stratified Train/Test Split (test fraction 0.25):
+    - Training samples: 426 (159 Malignant / 267 Benign)
+    - Testing samples:  142 (53 Malignant / 89 Benign)
+
+[*] Principal Component Analysis (PCA) Reduction to 4 Dimensions:
+    - PC1 Explained Variance: 43.90%
+    - PC2 Explained Variance: 19.10%
+    - PC3 Explained Variance: 9.25%
+    - PC4 Explained Variance: 6.42%
+    - Cumulative Explained Variance: 78.67%
+
+[*] Quantum Feature Angle Normalization:
+    - Training range: [-3.1416, 3.1416] radians
+    - Train Min/Max: [-3.1416, 3.1416]
+    - Test Min/Max:  [-5.3577, 5.0090]
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+[*] Using complete dataset of 569 samples.
+
+[*] Stratified Train/Test Split (test fraction 0.25):
+    - Training samples: 426 (159 Malignant / 267 Benign)
+    - Testing samples:  143 (53 Malignant / 90 Benign)
+
+[*] Principal Component Analysis (PCA) Reduction to 4 Dimensions:
+    - PC1 Explained Variance: 43.90%
+    - PC2 Explained Variance: 19.52%
+    - PC3 Explained Variance: 9.41%
+    - PC4 Explained Variance: 6.79%
+    - Cumulative Explained Variance: 79.61%
+
+[*] Quantum Feature Angle Normalization:
+    - Training range: [-3.1416, 3.1416] radians
+    - Train Min/Max: [-3.1416, 3.1416]
+    - Test Min/Max:  [-3.1951, 4.3238]
+
+======================================================================
+ STEP 5: CLASSICAL BASELINE (RBF-KERNEL SVM) BENCHMARK
+======================================================================
+[*] Training Classical RBF-SVM on PCA features (C=1.0, kernel='rbf')...
+[+] Classical RBF-SVM Training Completed.
+    - Number of Support Vectors: 4 / 4
+    - Train Accuracy: 100.00%
+    - Test Accuracy:  100.00%
+
+[*] Classical RBF-SVM Classification Report:
+              precision    recall  f1-score   support
+
+   malignant       1.00      1.00      1.00         1
+      benign        nan       nan       nan         0
+
+    accuracy                           1.00         1
+   macro avg       1.00      1.00      1.00         1
+weighted avg       1.00      1.00      1.00         1
+
+[*] Classical RBF-SVM Confusion Matrix:
+[[1 0]
+ [0 0]]
+
+[*] Evaluating Training Kernel Matrix K_train (4x4)...
+    [+] Completed K_train in 0.01 seconds.
+    - Symmetry check (max |K - K^T|): 0.00e+00
+    - Diagonal range [min, max]: [1.0000, 1.0000]
+
+[*] Evaluating Testing Kernel Matrix K_test (2x4)...
+    [+] Completed K_test in 0.00 seconds.
+    - K_test value range: [0.0073, 0.1119]

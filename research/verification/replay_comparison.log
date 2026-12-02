@@ -1,0 +1,5 @@
+full all index, label, prediction and model fields identical True
+demo all index, label, prediction and model fields identical True
+legacy all index, label, prediction and model fields identical True
+wide all index, label, prediction and model fields identical True
+All cross-validation records identical True

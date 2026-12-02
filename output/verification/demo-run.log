@@ -1,0 +1,105 @@
+
+######################################################################
+ QUANTUM SUPPORT VECTOR MACHINE (QSVM) HYBRID PIPELINE
+ Execution Mode: DEMO | Target Samples: 100
+######################################################################
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+[*] Subsampling applied for rapid quantum simulation:
+    - Selected 100 balanced samples (37 Malignant / 63 Benign)
+
+[*] Stratified Train/Test Split (75% Train / 25% Test):
+    - Training samples: 75 (28 Malignant / 47 Benign)
+    - Testing samples:  25 (9 Malignant / 16 Benign)
+
+[*] Principal Component Analysis (PCA) Reduction to 4 Dimensions:
+    - PC1 Explained Variance: 45.98%
+    - PC2 Explained Variance: 17.68%
+    - PC3 Explained Variance: 10.61%
+    - PC4 Explained Variance: 6.48%
+    - Cumulative Explained Variance: 80.75%
+
+[*] Quantum Feature Angle Normalization:
+    - Target Range: [2.6416, 3.6416] radians
+    - Train Min/Max: [2.6416, 3.6416]
+    - Test Min/Max:  [2.7235, 3.8204]
+
+[*] Generating Quantum Circuit Diagram...
+    [+] Saved circuit diagram to: outputs/demo\plots\quantum_feature_map_circuit.png
+[*] Generating Quantum Kernel Heatmap...
+    [+] Saved kernel heatmap to: outputs/demo\plots\quantum_kernel_heatmap.png
+
+======================================================================
+ STEP 4: QUANTUM SUPPORT VECTOR MACHINE (QSVM) TRAINING & EVALUATION
+======================================================================
+[*] Training QSVM with precomputed Quantum Kernel (C=1.0)...
+[+] QSVM Training Completed.
+    - Number of Support Vectors: 49 / 75
+    - Train Accuracy: 94.67%
+    - Test Accuracy:  96.00%
+
+[*] QSVM Classification Report:
+              precision    recall  f1-score   support
+
+   malignant       1.00      0.89      0.94         9
+      benign       0.94      1.00      0.97        16
+
+    accuracy                           0.96        25
+   macro avg       0.97      0.94      0.96        25
+weighted avg       0.96      0.96      0.96        25
+
+[*] QSVM Confusion Matrix:
+[[ 8  1]
+ [ 0 16]]
+
+======================================================================
+ STEP 5: CLASSICAL BASELINE (RBF-KERNEL SVM) BENCHMARK
+======================================================================
+[*] Training Classical RBF-SVM on angle-scaled PCA features (C=1.0, kernel='rbf')...
+[+] Classical RBF-SVM Training Completed.
+    - Number of Support Vectors: 37 / 75
+    - Train Accuracy: 97.33%
+    - Test Accuracy:  96.00%
+
+[*] Classical RBF-SVM Classification Report:
+              precision    recall  f1-score   support
+
+   malignant       1.00      0.89      0.94         9
+      benign       0.94      1.00      0.97        16
+
+    accuracy                           0.96        25
+   macro avg       0.97      0.94      0.96        25
+weighted avg       0.96      0.96      0.96        25
+
+[*] Classical RBF-SVM Confusion Matrix:
+[[ 8  1]
+ [ 0 16]]
+
+======================================================================
+ PERFORMANCE BENCHMARK: QUANTUM SVM vs. CLASSICAL RBF SVM
+======================================================================
+Metric                    | Quantum SVM (ZZ-Kernel)   | Classical SVM (RBF)      
+---------------------------------------------------------------------------------
+Test Accuracy             | 96.00%                    | 96.00%                   
+Train Accuracy            | 94.67%                    | 97.33%                   
+Support Vectors Count     | 49                        | 37                       
+---------------------------------------------------------------------------------
+[Summary Conclusion] Both Quantum and Classical SVM achieved identical test accuracy.
+======================================================================
+[*] Generating Confusion Matrices...
+    [+] Saved confusion matrices to: outputs/demo\plots\confusion_matrices_comparison.png
+[*] Generating Accuracy Benchmark Bar Chart...
+    [+] Saved accuracy benchmark to: outputs/demo\plots\accuracy_benchmark.png
+
+[+] Saved complete experiment metrics to: outputs/demo\metrics_summary.json
+[+] All output visualization plots saved to: outputs/demo\plots
+
+======================================================================
+ PIPELINE EXECUTION COMPLETED SUCCESSFULLY!
+======================================================================

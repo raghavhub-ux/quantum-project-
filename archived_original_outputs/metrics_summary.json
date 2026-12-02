@@ -1,0 +1,41 @@
+{
+    "execution_mode": "demo",
+    "n_samples_total": 100,
+    "n_train": 75,
+    "n_test": 25,
+    "kernel_computation_time_seconds": {
+        "train_time_sec": 12.043597936630249,
+        "test_time_sec": 8.248613595962524,
+        "total_time_sec": 20.292211532592773
+    },
+    "quantum_svm": {
+        "train_accuracy": 0.96,
+        "test_accuracy": 0.6,
+        "support_vectors_count": 71,
+        "confusion_matrix": [
+            [
+                0,
+                9
+            ],
+            [
+                1,
+                15
+            ]
+        ]
+    },
+    "classical_rbf_svm": {
+        "train_accuracy": 0.9733333333333334,
+        "test_accuracy": 0.96,
+        "support_vectors_count": 32,
+        "confusion_matrix": [
+            [
+                8,
+                1
+            ],
+            [
+                0,
+                16
+            ]
+        ]
+    }
+}

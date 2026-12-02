@@ -1,0 +1,3 @@
+repeat 1 {'old': 1.4980570999905467, 'new': 0.8570418000163045} max train/test differences 0.0 0.0
+repeat 2 {'new': 0.9035598000045866, 'old': 1.6256037999992259} max train/test differences 0.0 0.0
+repeat 3 {'old': 1.5720385999884456, 'new': 0.8975096000067424} max train/test differences 0.0 0.0

@@ -1,0 +1,41 @@
+test_angle_normalization_range (test_pipeline.TestQSVMPipeline.test_angle_normalization_range)
+Verify features are strictly mapped to the interval configured training interval. ... ok
+test_classical_and_quantum_svm_fit (test_pipeline.TestQSVMPipeline.test_classical_and_quantum_svm_fit)
+Verify that both QSVM and Classical SVM complete fit and predict calls. ... ok
+test_dataset_dimensions (test_pipeline.TestQSVMPipeline.test_dataset_dimensions)
+Ensure feature dimensionality matches 4-qubit target. ... ok
+test_feature_map_structure (test_pipeline.TestQSVMPipeline.test_feature_map_structure)
+Verify quantum circuit qubits, parameters, and decomposition. ... ok
+test_quantum_kernel_properties (test_pipeline.TestQSVMPipeline.test_quantum_kernel_properties)
+Check mathematical properties of the Quantum Gram matrix. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.116s
+
+OK
+======================================================================
+ STEP 1: DATASET INGESTION & QUANTUM PREPROCESSING PIPELINE
+======================================================================
+[*] Raw Dataset Loaded: Wisconsin Diagnostic Breast Cancer (WDBC)
+    - Total instances: 569
+    - Original feature dimensionality: 30
+    - Target classes: malignant (0, Malignant) vs benign (1, Benign)
+    - Class distribution: 212 Malignant, 357 Benign
+[*] Subsampling applied for rapid quantum simulation:
+    - Selected 20 balanced samples (7 Malignant / 13 Benign)
+
+[*] Stratified Train/Test Split (75% Train / 25% Test):
+    - Training samples: 15 (5 Malignant / 10 Benign)
+    - Testing samples:  5 (2 Malignant / 3 Benign)
+
+[*] Principal Component Analysis (PCA) Reduction to 4 Dimensions:
+    - PC1 Explained Variance: 49.53%
+    - PC2 Explained Variance: 23.19%
+    - PC3 Explained Variance: 12.41%
+    - PC4 Explained Variance: 5.15%
+    - Cumulative Explained Variance: 90.27%
+
+[*] Quantum Feature Angle Normalization:
+    - Target Range: [2.6416, 3.6416] radians
+    - Train Min/Max: [2.6416, 3.6416]
+    - Test Min/Max:  [2.4817, 3.6095]

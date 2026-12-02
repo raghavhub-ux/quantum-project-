@@ -1,0 +1,73 @@
+{
+  "system": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "blas_threads": 1,
+  "runs": {
+    "rbf4": [
+      {
+        "prepare_seconds": 7.00005330145359e-07,
+        "fit_predict_seconds": 0.0024437000101897866
+      },
+      {
+        "prepare_seconds": 3.00002284348011e-07,
+        "fit_predict_seconds": 0.002303399989614263
+      },
+      {
+        "prepare_seconds": 3.00002284348011e-07,
+        "fit_predict_seconds": 0.002435300004435703
+      },
+      {
+        "prepare_seconds": 5.00003807246685e-07,
+        "fit_predict_seconds": 0.002805399999488145
+      },
+      {
+        "prepare_seconds": 5.00003807246685e-07,
+        "fit_predict_seconds": 0.0033247999963350594
+      }
+    ],
+    "numpy_zz": [
+      {
+        "prepare_seconds": 0.00521080000908114,
+        "fit_predict_seconds": 0.002127399988239631
+      },
+      {
+        "prepare_seconds": 0.004733999987365678,
+        "fit_predict_seconds": 0.0071829999797046185
+      },
+      {
+        "prepare_seconds": 0.0040911000105552375,
+        "fit_predict_seconds": 0.001741899992339313
+      },
+      {
+        "prepare_seconds": 0.0031220999953802675,
+        "fit_predict_seconds": 0.001974000013433397
+      },
+      {
+        "prepare_seconds": 0.0030340999946929514,
+        "fit_predict_seconds": 0.0028008999943267554
+      }
+    ],
+    "qiskit_zz": [
+      {
+        "prepare_seconds": 0.936533000000054,
+        "fit_predict_seconds": 0.0019997000053990632
+      },
+      {
+        "prepare_seconds": 1.0476344999915455,
+        "fit_predict_seconds": 0.0019585000118240714
+      },
+      {
+        "prepare_seconds": 0.9919741000048816,
+        "fit_predict_seconds": 0.0035803000209853053
+      },
+      {
+        "prepare_seconds": 0.9364937999926042,
+        "fit_predict_seconds": 0.0021126999927219003
+      },
+      {
+        "prepare_seconds": 0.9085379999887664,
+        "fit_predict_seconds": 0.0020961999834980816
+      }
+    ]
+  }
+}

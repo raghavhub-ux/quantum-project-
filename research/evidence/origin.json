@@ -1,0 +1,14 @@
+{
+  "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.data",
+  "uci_file_sha256": "d606af411f3e5be8a317a5a8b652b425aaf0ff38ca683d5327ffff94c3695f4a",
+  "packaged_file_sha256": "ff5fc1f247213db5fd49539610bcd5a98033bbd0307524fde3127251752aa073",
+  "shape": [
+    569,
+    30
+  ],
+  "unique_uci_ids": 569,
+  "unique_feature_rows": 569,
+  "nonfinite": 0,
+  "mismatched_labels": 0,
+  "mismatched_features": []
+}

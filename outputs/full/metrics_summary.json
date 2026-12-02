@@ -1,0 +1,52 @@
+{
+    "execution_mode": "full",
+    "backend": "exact numpy statevector",
+    "seed": 42,
+    "train_angle_interval": [
+        2.641592653589793,
+        3.641592653589793
+    ],
+    "pca_variance_fraction": 0.796128122757745,
+    "confusion_matrix_order": [
+        "malignant",
+        "benign"
+    ],
+    "n_samples_total": 569,
+    "n_train": 426,
+    "n_test": 143,
+    "kernel_computation_time_seconds": {
+        "train_time_sec": 0.008670700015500188,
+        "test_time_sec": 0.00218079995829612,
+        "total_time_sec": 0.010851499973796308
+    },
+    "quantum_svm": {
+        "train_accuracy": 0.960093896713615,
+        "test_accuracy": 0.9370629370629371,
+        "support_vectors_count": 123,
+        "confusion_matrix": [
+            [
+                45,
+                8
+            ],
+            [
+                1,
+                89
+            ]
+        ]
+    },
+    "classical_rbf_svm": {
+        "train_accuracy": 0.9671361502347418,
+        "test_accuracy": 0.958041958041958,
+        "support_vectors_count": 84,
+        "confusion_matrix": [
+            [
+                48,
+                5
+            ],
+            [
+                1,
+                89
+            ]
+        ]
+    }
+}

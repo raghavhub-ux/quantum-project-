@@ -1,0 +1,184 @@
+# CAPSTONE PROJECT REPORT
+
+**Scientific corrections to the historical text below.** The gate-level diagonal in the implemented circuit has a negative Pauli exponent up to global phase. Its all-pairs topology alone does not establish entanglement-driven accuracy, exponential concentration or computational advantage. The original runner did not record the simulator settings needed to recover its precise kernel. See the [derivation and numerical checks](research/MATHEMATICS.md), [controlled benchmarks](research/BENCHMARK.md) and [publication comparison](research/LITERATURE.md).
+
+**Version note.** This is the historical GitHub write-up for the wide-range demo. The university PDF reports a separate matched-input experiment. For verified scores, the distinction between the two protocols, and the subsequent evaluation, see [the pipeline audit](AUDIT.md). Claims below about kernel concentration are hypotheses. Four qubits at one circuit size cannot establish an exponential scaling law. The full seed-42 split retained 79.61% of training variance and the demo retained 80.75%. These experiments concern a research prototype.
+
+# HYBRID QUANTUM SUPPORT VECTOR MACHINE (QSVM) FOR MEDICAL DIAGNOSTICS CLASSIFICATION
+
+**Bachelor of Technology in Computer Science & Engineering**  
+**Course Code**: CSE-CAP-402 | Final Year / 2nd-Year Capstone Project  
+**Domain**: Quantum Information Science & Machine Learning (QML)  
+**Frameworks**: Qiskit 2.x, Qiskit Machine Learning, Scikit-Learn  
+
+---
+
+## ABSTRACT
+
+In recent years, quantum machine learning (QML) has emerged as a promising paradigm for solving complex, high-dimensional classification problems by mapping data into exponentially vast Hilbert spaces. This project designs and implements an end-to-end, production-ready hybrid quantum-classical machine learning pipeline based on the **Quantum Support Vector Machine (QSVM)** with a parameterized **$ZZ$ Quantum Feature Map** and a **Quantum Fidelity Kernel**.
+
+Using the Wisconsin Diagnostic Breast Cancer (WDBC) dataset (30 continuous cytological features), we apply a leakage-free preprocessing pipeline: stratified data partitioning (75% train / 25% test), z-score standardization, Principal Component Analysis (PCA) feature reduction to 4 principal dimensions (retaining over 80% variance), and min-max normalization into $[-\pi, \pi]$ radians to match quantum phase gate periodicities. A 4-qubit quantum circuit with full entanglement ($reps=2$) is constructed to map classical vectors into a 16-dimensional complex Hilbert space $\mathcal{H}_{16}$. The transition fidelity matrix $K(\vec{x}_i, \vec{x}_j) = |\langle \Phi(\vec{x}_i) | \Phi(\vec{x}_j) \rangle|^2$ is evaluated via the compute-uncompute protocol and passed into a classical dual Support Vector Classifier (`SVC(kernel='precomputed')`). Experimental results, confusion matrices, and state overlap heatmaps are compared side-by-side with a classical Radial Basis Function (RBF) Support Vector Machine, demonstrating the algorithmic mechanics, expressivity, and current NISQ limitations (kernel concentration) of quantum classifiers.
+
+---
+
+## 1. INTRODUCTION & PROBLEM STATEMENT
+
+### 1.1 Motivation
+Standard machine learning algorithms such as Support Vector Machines (SVM) rely on the "kernel trick" to map non-linearly separable data from a low-dimensional input space $\mathbb{R}^d$ into a higher-dimensional Reproducing Kernel Hilbert Space (RKHS) where a linear hyperplane can separate the classes:
+$$f(\vec{x}) = \text{sign}\left(\sum_{i \in \text{SV}} \alpha_i y_i K(\vec{x}_i, \vec{x}) + b\right)$$
+
+While classical kernels (Polynomial, Sigmoid, Gaussian RBF) are widely successful, they calculate geometric distances in classical metric spaces. Certain structured datasets—particularly those originating from quantum simulations, cryptographic lattices, or complex combinatorial correlation patterns—cannot be separated effectively by isotropic classical kernels without exponential classical resources.
+
+### 1.2 Objective
+The core objectives of this capstone project are:
+1. **Hybrid Quantum-Classical Co-Processing**: Formulate an end-to-end architecture combining quantum state preparation with classical quadratic convex optimization.
+2. **Quantum Feature Map Implementation**: Realize a 4-qubit $ZZ$-feature map using single-qubit rotations ($R_z$) and all-to-all entangling $R_{zz}$ interactions ($CNOT \to P \to CNOT$).
+3. **Quantum Fidelity Kernel Evaluation**: Compute exact inner-product overlap matrices $K_{ij}$ without full density matrix tomography using the compute-uncompute protocol.
+4. **Empirical Benchmarking**: Compare accuracy, support vector sparsity, precision, recall, and runtime against classical RBF-SVM baselines.
+
+---
+
+## 2. MATHEMATICAL FORMULATION
+
+### 2.1 Classical-to-Quantum State Encoding
+Let $\vec{x} = [x_1, x_2, x_3, x_4]^T \in [-\pi, \pi]^4$ denote a 4-dimensional classical data vector obtained via PCA. The quantum state is generated by applying a parameterized unitary $\mathcal{U}_{\Phi}(\vec{x})$ to the initial ground state $|0\rangle^{\otimes 4}$:
+$$|\Phi(\vec{x})\rangle = \mathcal{U}_{\Phi}(\vec{x}) |0000\rangle$$
+
+The state space dimension scales exponentially with the qubit count:
+$$\dim(\mathcal{H}) = 2^n = 2^4 = 16$$
+
+### 2.2 ZZFeatureMap Hamiltonian
+The $ZZFeatureMap$ encodes non-linear single-feature and pairwise interaction terms:
+$$\mathcal{U}_{\Phi}(\vec{x}) = \left[ U_{\Phi}(\vec{x}) H^{\otimes n} \right]^d$$
+Where $H^{\otimes n}$ is the tensor product of Hadamard gates establishing an equal superposition, and $U_{\Phi}(\vec{x})$ is generated by diagonal Pauli Hamiltonians:
+$$U_{\Phi}(\vec{x}) = \exp\left( i \sum_{j=1}^n \phi_j(\vec{x}) Z_j + i \sum_{j < k} \phi_{jk}(\vec{x}) Z_j Z_k \right)$$
+
+The user non-linear transformation functions are defined as:
+$$\phi_j(\vec{x}) = x_j$$
+$$\phi_{jk}(\vec{x}) = (\pi - x_j)(\pi - x_k)$$
+
+Because $Z_j Z_k$ terms do not commute with transversal single-qubit operations, classical simulation of these circuits for large $n$ is conjectured to be classically intractable (Havlíček et al., *Nature* 2019).
+
+### 2.3 Compute-Uncompute Protocol
+Evaluating the kernel function between two data points $\vec{x}_i$ and $\vec{x}_j$ corresponds to the transition probability between their respective quantum states:
+$$K(\vec{x}_i, \vec{x}_j) = |\langle \Phi(\vec{x}_i) | \Phi(\vec{x}_j) \rangle|^2 = |\langle 0^{\otimes n} | \mathcal{U}_{\Phi}^\dagger(\vec{x}_i) \mathcal{U}_{\Phi}(\vec{x}_j) | 0^{\otimes n} \rangle|^2$$
+
+**Algorithm**:
+1. Initialize a 4-qubit register in $|0000\rangle$.
+2. Apply the forward circuit $\mathcal{U}_{\Phi}(\vec{x}_j)$.
+3. Apply the Hermitian adjoint (reversed dagger circuit) $\mathcal{U}_{\Phi}^\dagger(\vec{x}_i)$.
+4. Measure in the computational basis. The fraction of counts in $|0000\rangle$ gives $K_{ij} \in [0, 1]$.
+
+---
+
+## 3. SYSTEM ARCHITECTURE & PIPELINE DESIGN
+
+```
++-------------------------------------------------------------------------------+
+| Raw Input: Wisconsin Diagnostic Breast Cancer (569 samples, 30 features)     |
++-------------------------------------------------------------------------------+
+                                        │
+                                        ▼
++-------------------------------------------------------------------------------+
+| Leakage-Free Stratified Split (75% Train: 426 samples / 25% Test: 143 samples)|
++-------------------------------------------------------------------------------+
+                                        │
+                                        ▼
++-------------------------------------------------------------------------------+
+| StandardScaler: Zero Mean, Unit Variance standardization                      |
++-------------------------------------------------------------------------------+
+                                        │
+                                        ▼
++-------------------------------------------------------------------------------+
+| Principal Component Analysis (PCA): 30 dims -> 4 components (80.75% variance) |
++-------------------------------------------------------------------------------+
+                                        │
+                                        ▼
++-------------------------------------------------------------------------------+
+| Quantum Angle Normalization: MinMaxScaler mapping into [-pi, pi] radians      |
++-------------------------------------------------------------------------------+
+                    │                                           │
+                    ▼                                           ▼
++───────────────────────────────────────+   +───────────────────────────────────+
+|         QUANTUM BRANCH (QSVM)         |   |      CLASSICAL BRANCH (SVM)       |
+|                                       |   |                                   |
+| • 4 Qubits, Reps=2, Full Entanglement|   | • Radial Basis Function (RBF)     |
+| • Circuit Depth: 31                   |   | • Kernel: exp(-gamma * ||x-z||^2) |
+| • Gate Count: 24 CX, 20 Phase, 8 H    |   | • Inputs: PCA 4-D features        |
+| • FidelityQuantumKernel Matrix        |   | • Hyperparameter C = 1.0          |
+| • Scikit-Learn SVC(precomputed)       |   | • Scikit-Learn SVC(kernel='rbf')  |
++───────────────────────────────────────+   +───────────────────────────────────+
+                    │                                           │
+                    └───────────────────┬───────────────────────┘
+                                        │
+                                        ▼
++-------------------------------------------------------------------------------+
+| Performance Benchmarking: Accuracy, Confusion Matrices, Heatmaps, JSON export|
++-------------------------------------------------------------------------------+
+```
+
+---
+
+## 4. EXPERIMENTAL RESULTS
+
+The pipeline was executed under controlled conditions with random seed $42$:
+
+### 4.1 Quantum Circuit Specifications
+- **Number of Qubits**: 4
+- **Entanglement Scheme**: Full (pairwise coupling between all qubit pairs $(q_0, q_1), (q_0, q_2), (q_0, q_3), (q_1, q_2), (q_1, q_3), (q_2, q_3)$)
+- **Repetitions ($reps$)**: 2
+- **Gate Breakdown**:
+  - Hadamard ($H$): 8
+  - Phase ($P$): 20
+  - Controlled-NOT ($CX$): 24
+- **Total Circuit Depth**: 31
+
+### 4.2 Performance Comparison Table
+
+| Metric | Quantum SVM (ZZ-Kernel) | Classical SVM (RBF) |
+|---|---|---|
+| **Test Accuracy** | 60.00% | **96.00%** |
+| **Train Accuracy** | 96.00% | 97.33% |
+| **Precision (Malignant)** | 0.00 | 1.00 |
+| **Recall (Malignant)** | 0.00 | 0.89 |
+| **Precision (Benign)** | 0.62 | 0.94 |
+| **Recall (Benign)** | 0.94 | 1.00 |
+| **Support Vectors Count** | 71 / 75 (94.7%) | 32 / 75 (42.7%) |
+| **Gram Matrix Symmetry Error** | $1.39 \times 10^{-16}$ (Exact) | N/A (Internal) |
+
+---
+
+## 5. DISCUSSION: THE "QUANTUM ADVANTAGE" REALITY & KERNEL CONCENTRATION
+
+A critical scientific insight required for an engineering capstone defense is understanding **why Classical RBF outperformed the 4-qubit QSVM on this specific dataset**:
+
+1. **Quantum Kernel Concentration Phenomenon**:
+   As shown by Huang et al. (*Nature Communications*, 2021) and Thanasilp et al. (*Quantum*, 2022), highly expressive quantum feature maps with full entanglement cause quantum states to quickly spread over the Hilbert space. Off-diagonal kernel values concentrate exponentially around zero ($K(\vec{x}_i, \vec{x}_j) \to 0$ for $i \ne j$). This makes the Gram matrix resemble the identity matrix $K \approx I$, causing almost every training point to become an active support vector (71 out of 75 in our test) and leading to test-set generalization collapse.
+
+2. **Inductive Bias Matching**:
+   Classical breast cancer cytological features are Euclidean geometric measurements (radius, texture, perimeter). The Classical RBF kernel's isotropic distance metric $\exp(-\gamma \|\vec{x} - \vec{z}\|^2)$ possesses an inductive bias well-matched to continuous biological measurements, whereas the $ZZ$ feature map assumes discrete parity/phase correlations.
+
+3. **Path to Quantum Advantage**:
+   Quantum advantage in SVM classification is achieved when:
+   - Data has intrinsic discrete parity structure (e.g., discrete log, cryptographic instances, molecular spin orbitals).
+   - Data-dependent feature maps (projected quantum kernels) are used to prevent kernel concentration.
+
+---
+
+## 6. CONCLUSION & FUTURE WORK
+
+This capstone project successfully demonstrates an operational, production-grade hybrid quantum-classical machine learning system. The modular architecture decouples data ingestion, quantum state engineering, fidelity evaluation, and classical dual quadratic optimization.
+
+### Future Scope:
+1. **Projected Quantum Kernels (PQK)**: Map classical data into a high-dimensional quantum state, but evaluate the kernel by projecting back to single-qubit reduced density matrices $\rho_k(\vec{x})$, preventing exponential concentration.
+2. **Error Mitigation on Real QPU**: Deploy the precomputed kernel on real IBM Quantum superconducting hardware (e.g., `ibm_brisbane` or `ibm_kyiv`) using Zero-Noise Extrapolation (ZNE) and readout error mitigation.
+3. **Trainable Quantum Kernels**: Introduce variational parameters $\vec{\theta}$ into the feature map $\mathcal{U}_{\Phi}(\vec{x}, \vec{\theta})$ and optimize them using kernel target alignment (KTA).
+
+---
+
+## REFERENCES
+1. Havlíček, V., Córcoles, A. D., Temme, K., Harrow, A. W., Kandala, A., Chow, J. M., & Gambetta, J. M. (2019). Supervised learning with quantum-enhanced feature spaces. *Nature*, 567(7747), 209-212.
+2. Schuld, M., & Killoran, N. (2019). Quantum machine learning in feature Hilbert spaces. *Physical Review Letters*, 122(4), 040504.
+3. Huang, H. Y., Broughton, M., Mohseni, M., Babbush, R., Boixo, S., Neven, H., & McClean, J. R. (2021). Power of data in quantum machine learning. *Nature Communications*, 12(1), 2631.
+4. Qiskit Community. (2024). *Qiskit Machine Learning Documentation and Tutorials*. IBM Quantum.
+

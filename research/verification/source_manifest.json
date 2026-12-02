@@ -1,0 +1,23 @@
+{
+  "system": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.4",
+  "sources_sha256": {
+    "config.py": "3272d8ea15029f8cfba977834e6164d0c22662956ff49ae2fb0d0ed2b35025a5",
+    "dataset.py": "d4c732d4d84a2f2a4960a618df9b9f1d573b75b008c527ddd602964b525b392f",
+    "quantum_kernel.py": "2a64bf578a898c7cea9626771e4d3fca2bc9420593ff02d54cde1dbdcc9f88a3",
+    "models.py": "51cf75e660432929b3be070675940287e104fbba2f1baf5060ee31d44bb0e4a3",
+    "visualization.py": "a45090e1143699f2eb708f2e5792d6ce62c59cfad19d20bbd5bf526e77ace69b",
+    "main.py": "675e5d9d45c01b1549a4896581696ad37e7fdf624f9610db4f7f09a7177ec020",
+    "test_pipeline.py": "089b1000adc77f236ef0b50e39d6af833e49f0cca7ee6c22969ebf1a1d36acb7",
+    "audit_results.py": "c0584e1536a123fc67f1e45407a6a766e53db346a1c3e10e6f53188d6ccadb2f",
+    "requirements.txt": "addd270718d736f2305fe1dcb4620f06aa96bcfa7003b8701d148ab493a7afd2",
+    "requirements-audit-win-py314.txt": "59bdc263e03b0589703cc798f2c2708bf673ce6c6f1e75b1a69f21bcaac018b3"
+  },
+  "numerical_environment": {
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null,
+    "MPLBACKEND": null,
+    "PYTHONHASHSEED": null
+  }
+}
