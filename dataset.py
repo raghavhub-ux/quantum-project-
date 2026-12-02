@@ -136,6 +136,8 @@ def load_and_preprocess_data(
     print(f"    - Test Min/Max:  [{X_test_quantum.min():.4f}, {X_test_quantum.max():.4f}]")
 
     return {
+        "X_test_raw": X_test_raw,
+        "X_test_standardized": X_test_std,
         "dataset_sha256": hashlib.sha256(X_raw.astype("<f8").tobytes() +
                                          y_raw.astype("<i8").tobytes()).hexdigest(),
         "train_ids": train_ids,

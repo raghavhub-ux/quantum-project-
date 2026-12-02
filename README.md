@@ -11,6 +11,8 @@ B.Tech CSE project, BML Munjal University. We compare two support vector classif
 
 ## Run locally
 
+For the interactive dashboard, install the dependencies below, run `python dashboard.py` with that interpreter and open **http://127.0.0.1:8765**. Select a verified experiment to inspect the circuit, fidelity matrix, accuracy, confusion matrices and individual predictions. **Run simulation** executes that profile locally and saves its fresh results under `runs/dashboard/`. The server binds to the loopback interface.
+
 The verified environment is Windows x86-64 with CPython 3.14.4. From the repository root:
 
 ```powershell
